@@ -1,0 +1,17 @@
+# SPL investigation examples
+# These are representative examples based on the documented investigations.
+# Verify index names and field names against your Splunk environment before use.
+
+# Search for mhta.exe
+index=* "mhta.exe"
+
+# Search for Windows failed logon events (field name may vary)
+index=* EventCode=4625
+
+# Count failed logons by user (verify user field name)
+index=* EventCode=4625
+| stats count by user
+| sort - count
+
+# Search for successful logons
+index=* EventCode=4624
